@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: pure-ai-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    # 不对外暴露端口，仅 app 容器内网访问
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - pure-ai-net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pure-ai-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # 容器内通过服务名访问 mongo
+      MONGO_URI: mongodb://mongo:27017
+    ports:
+      - "8000:8000"
+    networks:
+      - pure-ai-net
+
+volumes:
+  mongo_data:
+
+networks:
+  pure-ai-net:
+    driver: bridge

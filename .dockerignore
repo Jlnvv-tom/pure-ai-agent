@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+.DS_Store
+
+# 不把环境与文档打进镜像
+.env
+.env.*
+!.env.example
+specs/
+tests/
+*.md
+!README.md
+
+# 本地数据
+mongo_data/
+*.log

@@ -1,0 +1,19 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+motor==3.6.0
+
+# LangChain（0.3+ 稳定线）
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-openai==0.2.14
+
+# 工具
+python-dotenv==1.0.1
+sse-starlette==2.1.3
+
+# 测试
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1
